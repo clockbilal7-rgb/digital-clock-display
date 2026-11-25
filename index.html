@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Clock Display – Fullscreen Online Clock</title>
+  <meta name="description" content="A minimalist, fullscreen digital clock display with 12/24-hour formats, dark/light themes, and live date. Powered by DigitalClockDisplay.com." />
+  <meta name="keywords" content="digital clock, fullscreen clock, online clock, desk clock, digital clock display" />
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Digital Clock Display – Fullscreen Online Clock" />
+  <meta property="og:description" content="Clean, distraction-free fullscreen digital clock for your desk, monitor, or classroom." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://digitalclockdisplay.com/" />
+
+  <style>
+    :root {
+      --bg-color: #0b0d10;
+      --text-color: #f4f6f8;
+      --muted-color: #8b949e;
+      --accent-color: #38bdf8;
+      --btn-bg: #161b22;
+      --btn-border: #30363d;
+    }
+
+    body.theme-light {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --muted-color: #64748b;
+      --accent-color: #0284c7;
+      --btn-bg: #ffffff;
+      --btn-border: #cbd5e1;
+    }
+
+    body.theme-neon {
+      --bg-color: #050a05;
+      --text-color: #22c55e;
+      --muted-color: #15803d;
+      --accent-color: #4ade80;
+      --btn-bg: #0a140a;
+      --btn-border: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding: 1.5rem;
+    }
+
+    header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted-color);
+    }
+
+    header a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    .clock-time {
+      font-size: clamp(3.5rem, 15vw, 11rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ampm {
+      font-size: clamp(1.2rem, 3.5vw, 2.5rem);
+      color: var(--muted-color);
+      margin-left: 0.4rem;
+      vertical-align: super;
+    }
+
+    .clock-date {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.75rem);
+      color: var(--muted-color);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    button {
+      background-color: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--btn-border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent-color);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    footer {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted-color);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    footer a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>Digital Clock Display</span>
+    <a href="https://digitalclockdisplay.com" target="_blank" rel="noopener">Visit Main Site &rarr;</a>
+  </header>
+
+  <main>
+    <div class="clock-time" id="clock">00:00:00</div>
+    <div class="clock-date" id="date">Loading date...</div>
+
+    <div class="controls">
+      <button id="toggleFormat">Format: 24H</button>
+      <button id="toggleSeconds">Seconds: ON</button>
+      <button id="toggleTheme">Theme: Dark</button>
+      <button id="toggleFullscreen">Fullscreen</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Open-source static mirror for 
+      <a href="https://digitalclockdisplay.com" target="_blank" rel="noopener">DigitalClockDisplay.com</a> 
+      — Fullscreen online digital clock, timer, and display tools.
+    </p>
+  </footer>
+
+  <script>
+    const clockEl = document.getElementById("clock");
+    const dateEl = document.getElementById("date");
+    const formatBtn = document.getElementById("toggleFormat");
+    const secondsBtn = document.getElementById("toggleSeconds");
+    const themeBtn = document.getElementById("toggleTheme");
+    const fullscreenBtn = document.getElementById("toggleFullscreen");
+
+    let is24Hour = true;
+    let showSeconds = true;
+    const themes = ["dark", "light", "neon"];
+    let currentThemeIndex = 0;
+
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      let ampm = "";
+
+      if (!is24Hour) {
+        ampm = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12 || 12;
+      }
+
+      const hoursStr = String(hours).padStart(2, "0");
+      const timeStr = showSeconds ? `${hoursStr}:${minutes}:${seconds}` : `${hoursStr}:${minutes}`;
+
+      clockEl.innerHTML = is24Hour
+        ? timeStr
+        : `${timeStr}<span class="ampm">${ampm}</span>`;
+
+      const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+      dateEl.textContent = now.toLocaleDateString(undefined, options);
+    }
+
+    formatBtn.addEventListener("click", () => {
+      is24Hour = !is24Hour;
+      formatBtn.textContent = `Format: ${is24Hour ? "24H" : "12H"}`;
+      updateClock();
+    });
+
+    secondsBtn.addEventListener("click", () => {
+      showSeconds = !showSeconds;
+      secondsBtn.textContent = `Seconds: ${showSeconds ? "ON" : "OFF"}`;
+      updateClock();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.remove(`theme-${themes[currentThemeIndex]}`);
+      currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+      const nextTheme = themes[currentThemeIndex];
+      if (nextTheme !== "dark") {
+        document.body.classList.add(`theme-${nextTheme}`);
+      }
+      themeBtn.textContent = `Theme: ${nextTheme.charAt(0).toUpperCase() + nextTheme.slice(1)}`;
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
