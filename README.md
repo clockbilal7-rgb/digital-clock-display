@@ -3,6 +3,7 @@
 A clean, distraction-free **fullscreen digital clock display** built with pure HTML, CSS, and JavaScript. Designed for second monitors, study desks, classrooms, and wall displays.
 
 👉 **Full Version & More Tools:** [DigitalClockDisplay.com](https://digitalclockdisplay.com)
+
 📄 **GitHub Pages Docs & Preview:** [`digitalclockdisplay.github.io`]((https://clockbilal7-rgb.github.io/digital-clock-display/))
 
 ## Features
