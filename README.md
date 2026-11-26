@@ -4,7 +4,7 @@ A clean, distraction-free **fullscreen digital clock display** built with pure H
 
 👉 **Full Version & More Tools:** [DigitalClockDisplay.com](https://digitalclockdisplay.com)
 
-📄 **GitHub Pages Docs & Preview:** [`digitalclockdisplay.github.io`]((https://clockbilal7-rgb.github.io/digital-clock-display/))
+📄 **GitHub Pages Docs & Preview:** [`digitalclockdisplay.github.io`](https://clockbilal7-rgb.github.io/digital-clock-display/)
 
 ## Features
 - **Fullscreen Mode:** One-click distraction-free viewing.
